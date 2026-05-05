@@ -1,0 +1,55 @@
+name: Content Feedback
+description: Report a typo, error, or suggestion for the book
+labels: ["needs-triage"]
+body:
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      description: Pre-filled from the page you were on. Correct it if needed.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language version
+      description: Pre-filled from the page language. Correct it if needed.
+      options:
+        - Spanish
+        - English
+        - Both
+    validations:
+      required: true
+
+  - type: dropdown
+    id: feedback_type
+    attributes:
+      label: Type of issue
+      options:
+        - Typo
+        - Math error
+        - Unclear explanation
+        - Suggestion
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: >
+        Describe the issue clearly. If the problem occurs within an interactive
+        simulation embedded in the page, please mention which simulation and
+        what you observed.
+    validations:
+      required: true
+
+  - type: textarea
+    id: quote
+    attributes:
+      label: Relevant passage (optional)
+      description: Paste the sentence or equation you are referring to.
+    validations:
+      required: false
